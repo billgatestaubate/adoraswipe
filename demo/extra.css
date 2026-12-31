@@ -1,0 +1,10 @@
+/* Só o que a versão por link tem de diferente do sistema. */
+.carregando { padding: 40px; } i.ph, i.ph-fill { font-size: 19px; line-height: 1; } .bt i { font-size: 17px; }
+.lateral nav a { cursor: pointer; } .conta-m { display: flex; align-items: center; gap: 11px; min-height: 34px; padding: 0 10px; color: var(--tinta2); font-size: 14px; }
+.aviso-demo { font-size: 13px; color: var(--tinta2); padding: 9px var(--lado); border-bottom: 1px solid var(--linha); background: var(--mesa); }
+.busca-l { position: relative; display: block; } .busca-l i { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--tinta2); } .busca-l .ent { padding-left: 40px; width: 100%; }
+.sel { height: 36px; padding: 0 10px; border: 1px solid var(--linha2); border-radius: var(--r2); background: var(--fundo); color: var(--tinta); font-size: 13.5px; max-width: 100%; }
+.player img { cursor: default; } .toca i { color: #fff; } .mini-v i { font-size: 12px; } .cr .q { cursor: pointer; }
+.pen-carta .capa { height: min(46vh, 420px); } .pen-carta .capa img { width: 100%; height: 100%; object-fit: contain; } .mais { display: flex; justify-content: center; margin-top: 28px; }
+.ficha h3 a { cursor: pointer; } .topo-of { width: 100%; }
+@media (max-width: 1060px) { .dossie { grid-template-columns: minmax(0, 1fr); } }
