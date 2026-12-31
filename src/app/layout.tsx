@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { cookies } from "next/headers";
 import "@fontsource-variable/schibsted-grotesk";
+import "@fontsource-variable/fredoka";
 import "./globals.css";
 import { Provedor } from "@/components/Idioma";
 import { tr } from "@/lib/i18n";
