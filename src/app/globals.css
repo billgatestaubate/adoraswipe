@@ -213,3 +213,22 @@ dialog { background: var(--mesa); color: var(--tinta); border: 1px solid var(--l
 /* neon: brilho leve nos títulos */
 :root[data-tema="neon"] main h1 { text-shadow: 0 0 22px #ff5fd288; }
 :root[data-tema="jornal"] :is(h1, h2, h3) { font-family: Georgia, "Times New Roman", serif; }
+
+/* tela de entrada */
+.entrada { --x: 20vw; --y: 35vh; --gx: 0; --gy: 0; position: relative; min-height: 100dvh; overflow: hidden; display: grid; isolation: isolate; }
+.mural { position: absolute; inset: 0; z-index: -2; display: flex; gap: 12px; padding: 0 12px; transform: translate(calc(var(--gx) * -18px), calc(var(--gy) * -18px)) scale(1.04); transition: scale .7s ease-in; }
+.mural-c { flex: 1; min-width: 0; } .mural-c > div { display: grid; animation: mural 90s linear infinite; will-change: transform; } .mural-c:hover > div { animation-play-state: paused; }
+@keyframes mural { to { transform: translateY(-33.3333%); } }
+.mural button { position: relative; aspect-ratio: 4 / 5; margin-bottom: 12px; border-radius: var(--r3); overflow: hidden; background: var(--mesa); } .mural img { width: 100%; height: 100%; object-fit: cover; transition: scale .35s; } .mural button:hover img { scale: 1.05; }
+.mural button.sel { outline: 3px solid var(--pedra); outline-offset: -3px; } .mural button.sel img { opacity: .75; }
+.mural button span { position: absolute; inset: auto 0 0; display: grid; padding: 34px 10px 9px; font-size: 12px; line-height: 1.4; color: #fff; background: linear-gradient(transparent, rgb(0 0 0 / .85) 45%); opacity: 0; translate: 0 8px; transition: opacity .2s, translate .2s; } .mural i { font-style: normal; } .mural button:hover span { opacity: 1; translate: 0; }
+.mural-veu { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(circle 340px at var(--x) var(--y), transparent 25%, color-mix(in srgb, var(--fundo) 84%, transparent)); transition: opacity .5s; }
+.entrada-m { width: min(440px, 100%); margin: auto; padding: 28px 16px; display: grid; gap: 20px; pointer-events: none; perspective: 700px; transition: opacity .35s, scale .5s ease-in; }
+.entrada-logo { justify-self: center; transform: rotateX(calc(var(--gy) * -12deg)) rotateY(calc(var(--gx) * 12deg)); filter: drop-shadow(0 10px 22px rgb(0 0 0 / .45)); } .entrada-logo img { animation: chega .7s cubic-bezier(.2, 1.5, .4, 1) both; }
+@keyframes chega { from { opacity: 0; scale: .7; rotate: -5deg; } }
+.entrada-f { pointer-events: auto; display: grid; gap: 20px; padding: 26px; border-radius: 14px; background: var(--fundo); border: 1px solid var(--linha2); box-shadow: 0 24px 70px rgb(0 0 0 / .4); animation: sobe-f .5s .12s ease-out both; } @keyframes sobe-f { from { opacity: 0; translate: 0 18px; } }
+.entrada-f .ent { min-height: 46px; } .entrada-f .bt.grande { min-height: 48px; } .entrada-f .bt.forte:active { scale: .98; }
+.entrada-t { text-align: center; display: grid; gap: 7px; } .entrada-t h1 { font-size: 23px; }
+.entrada-alvo { display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: var(--r3); background: var(--alto); animation: sobe-f .25s ease-out; } .entrada-alvo img { width: 44px; height: 52px; object-fit: cover; border-radius: var(--r2); } .entrada-alvo > div { flex: 1; min-width: 0; display: grid; } .entrada-alvo button { width: 36px; height: 36px; display: grid; place-items: center; border-radius: var(--r2); } .entrada-alvo button:hover { background: var(--toque); }
+.entrada.indo .entrada-m { opacity: 0; scale: .94; } .entrada.indo .mural-veu { opacity: 0; } .entrada.indo .mural { scale: 1.12; }
+@media (max-width: 1100px) { .mural-c:nth-child(n+7) { display: none; } } @media (max-width: 760px) { .mural-c:nth-child(n+4) { display: none; } .mural-veu { background: radial-gradient(circle 210px at var(--x) var(--y), transparent 20%, color-mix(in srgb, var(--fundo) 72%, transparent)); } .entrada-f { padding: 20px; } .entrada-logo img { height: 100px !important; } }
