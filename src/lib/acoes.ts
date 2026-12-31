@@ -201,3 +201,33 @@ export async function lerAlertas(): Promise<Res> {
   const u = await A.usuarioAtual(); if (!u) return semLogin();
   roda("UPDATE alertas SET lido=1 WHERE usuario_id=?", u.id); revalidatePath("/", "layout"); return { ok: true };
 }
+
+/* ---------- bancada, monitor e IA ---------- */
+const COLUNAS = ["salvas", "estudando", "modelando", "rodando"];
+export async function moverQuadro(id: number, coluna: string, ids: number[]): Promise<Res> {
+  const u = await A.usuarioAtual(); if (!u) return semLogin();
+  if (!COLUNAS.includes(coluna) || !Array.isArray(ids)) return falha("Coluna inválida.", "Invalid column.");
+  roda("UPDATE quadro SET coluna=? WHERE usuario_id=? AND oferta_id=?", coluna, u.id, N(id));
+  ids.slice(0, 500).forEach((x, i) => roda("UPDATE quadro SET ordem=? WHERE usuario_id=? AND oferta_id=? AND coluna=?", i, u.id, N(x), coluna));
+  return guardado(u.id);
+}
+export async function vigiar(id: number, limiar: number | null): Promise<Res> {
+  const u = await A.usuarioAtual(); if (!u) return semLogin();
+  if (limiar === null) { roda("DELETE FROM vigia WHERE usuario_id=? AND oferta_id=?", u.id, N(id)); return guardado(u.id); }
+  if (!A.ehPro(u)) return falha("O Monitor faz parte do plano Pro.", "The Monitor is part of the Pro plan.");
+  const o = oferta(id); if (!o) return falha("Oferta não encontrada.", "Offer not found.");
+  roda("INSERT INTO vigia(usuario_id,oferta_id,limiar,base) VALUES(?,?,?,?) ON CONFLICT DO UPDATE SET limiar=excluded.limiar", u.id, o.id, Math.min(200, Math.max(5, N(limiar))), o.ads);
+  return guardado(u.id);
+}
+export async function vigiarAnunciante(nome: string, ligar: boolean): Promise<Res> {
+  const u = await A.usuarioAtual(); if (!u) return semLogin();
+  if (!ligar) { roda("DELETE FROM vigia_anunciantes WHERE usuario_id=? AND anunciante=?", u.id, S(nome)); return guardado(u.id); }
+  if (!A.ehPro(u)) return falha("O Monitor faz parte do plano Pro.", "The Monitor is part of the Pro plan.");
+  if (!um("SELECT 1 x FROM ofertas WHERE anunciante=?", S(nome))) return falha("Anunciante não encontrado.", "Advertiser not found.");
+  roda("INSERT OR IGNORE INTO vigia_anunciantes(usuario_id,anunciante) VALUES(?,?)", u.id, S(nome));
+  return guardado(u.id);
+}
+export async function excluirConversa(id: number): Promise<Res> {
+  const u = await A.usuarioAtual(); if (!u) return semLogin();
+  roda("DELETE FROM conversas WHERE id=? AND usuario_id=?", N(id), u.id); revalidatePath("/assistente"); return guardado(u.id);
+}

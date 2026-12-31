@@ -11,7 +11,7 @@ async function emLotes(l, n, f) { const q = [...l]; await Promise.all(Array.from
   const o = new DatabaseSync(path.join(R, "data/garimpo.db"), { readOnly: true }); o.exec(`VACUUM INTO '${B.replace(/\\/g, "/").replace(/'/g, "''")}'`); o.close();
   const d = new DatabaseSync(B); d.exec("PRAGMA foreign_keys=ON; PRAGMA journal_mode=DELETE");
   // Nada de contas, atividade, termos do agente ou ofertas que o dono escondeu.
-  for (const t of ["usuarios", "sessoes", "links", "tentativas", "alertas", "conversas", "mensagens", "emails", "pagamentos", "relatos", "quadro", "puladas", "vigia", "vigia_anunciantes", "buscas", "favoritos", "capturas", "agente_termos", "agente_paginas", "produtos", "aulas"]) d.exec(`DELETE FROM ${t}`);
+  for (const t of ["usuarios", "sessoes", "links", "tentativas", "alertas", "conversas", "mensagens", "emails", "pagamentos", "relatos", "quadro", "puladas", "vigia", "vigia_anunciantes", "buscas", "favoritos", "capturas", "agente_termos", "agente_paginas", "aulas"]) d.exec(`DELETE FROM ${t}`);
   d.exec("DELETE FROM ofertas WHERE demo=1 OR oculta=1; DELETE FROM config WHERE chave LIKE 'agente%' OR chave LIKE '%token%'");
   const usa = new Set(), muda = d.prepare("UPDATE criativos SET tipo=?, url=?, capa=? WHERE id=?");
   await emLotes(d.prepare("SELECT * FROM criativos").all(), 4, async (c) => {
