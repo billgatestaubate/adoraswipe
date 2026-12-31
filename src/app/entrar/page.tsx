@@ -1,0 +1,2 @@
+import { redirect } from "next/navigation"; import { acessoLivre, usuarioAtual } from "@/lib/auth"; import { Entrar } from "@/components/Conta"; export const metadata = { title: "Entrar" };
+export default async function P({ searchParams }: { searchParams: Promise<{ volta?: string }> }) { const { volta } = await searchParams; if (await usuarioAtual()) redirect("/hoje"); return <Entrar volta={volta} livre={await acessoLivre()} />; }

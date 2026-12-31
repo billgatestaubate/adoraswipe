@@ -1,0 +1,1 @@
+import { exigirAdmin } from "@/lib/auth"; import { metaLigada } from "@/lib/meta"; import { BuscaMeta } from "@/components/Admin"; export default async function P() { await exigirAdmin(); return <BuscaMeta ligada={metaLigada()} />; }

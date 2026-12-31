@@ -1,0 +1,7 @@
+"use client";
+import { IDIOMAS, rot } from "@/lib/rotulos"; import type { Opcoes } from "@/lib/ofertas"; import { CampoBusca, Seletor, useFiltros } from "./Biblioteca"; import { useT } from "./Idioma";
+export function FiltrosCriativos({ op, logado }: { op: Opcoes; logado: boolean }) {
+  const { t, lang } = useT(); const { v, muda } = useFiltros(); const G = (k: string, rotulo: string, o: string[][]) => <div className="pils" role="group" aria-label={rotulo}>{o.map(([x, l]) => <button key={x} className="pil" aria-pressed={v(k) === x} onClick={() => muda({ [k]: x })}>{l}</button>)}</div>;
+  return <div className="pilha"><div className="lin quebra" style={{ gap: "10px 22px" }}>{G("tipo", t("Formato", "Format"), [["", t("Todos", "All")], ["video", t("Vídeo", "Video")], ["imagem", t("Imagem", "Image")]])}{G("classe", t("Classificação", "Class"), [["", t("Todos", "All")], ["black", "Black"], ["white", "White"]])}<Seletor rotulo={t("Idioma", "Language")} valor={v("idioma")} onMuda={(x) => muda({ idioma: x })} opcoes={op.idioma.map((x) => [x, IDIOMAS[x]?.[lang] ?? x])} />{logado && <button className="pil" aria-pressed={!!v("fav")} onClick={() => muda({ fav: v("fav") ? "" : "1" })}>{t("Salvos", "Saved")}</button>}<CampoBusca dica={t("Busque na fala do anúncio", "Search what the ad says")} /></div>
+    {G("nicho", t("Nicho", "Niche"), [["", t("Todos os nichos", "All niches")], ...op.nicho.map((x) => [x, rot(x, lang)])])}</div>;
+}

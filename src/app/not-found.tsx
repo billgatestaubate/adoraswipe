@@ -1,0 +1,3 @@
+import Link from "next/link"; import { tr } from "@/lib/i18n"; import { Marca } from "@/components/Logo";
+export const metadata = { title: "404" };
+export default async function NF() { const { t } = await tr(); return <div className="porta"><div style={{ justifyItems: "center", textAlign: "center" }}><span className="pedra"><Marca size={52} /></span><h1>{t("Página não encontrada", "Page not found")}</h1><p className="t2">{t("Esta página não existe ou a oferta saiu do ar.", "This page doesn't exist, or the offer was removed.")}</p><Link className="bt forte" href="/hoje">{t("Voltar ao início", "Back to home")}</Link></div></div>; }

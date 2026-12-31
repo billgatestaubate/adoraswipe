@@ -1,0 +1,1 @@
+import { PorLink } from "@/components/Conta"; export const metadata = { title: "Acesso", referrer: "no-referrer" as const, robots: { index: false } }; export default async function P({ searchParams }: { searchParams: Promise<{ t?: string }> }) { return <PorLink token={(await searchParams).t ?? ""} />; }
