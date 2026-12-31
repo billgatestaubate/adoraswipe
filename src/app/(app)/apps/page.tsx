@@ -1,8 +1,0 @@
-import { exigirLogin, pago } from "@/lib/auth"; import { normal, todos } from "@/lib/db"; import { tr } from "@/lib/i18n"; import { Produtos } from "@/components/Produtos"; import { Trava } from "@/components/Pecas";
-export const metadata = { title: "Apps" };
-export default async function P({ searchParams }: { searchParams: Promise<Record<string, string>> }) {
-  const s = await searchParams; const u = await exigirLogin("/apps"); const { t, lang } = await tr();
-  const l = todos("SELECT p.*, EXISTS(SELECT 1 FROM favoritos f WHERE f.usuario_id=? AND f.tipo='produto' AND f.ref=p.id) fav FROM produtos p WHERE linha='app' ORDER BY ordem DESC", u.id).map((p) => ({ ...p, dados: JSON.parse(p.dados), fav: !!p.fav }));
-  const v = l.filter((p) => (!s.pais || p.pais === s.pais) && (!s.cat || p.categoria === s.cat) && (!s.anuncia || p.anuncia) && (!s.micro || p.dados.micro) && (!s.q || normal(p.nome + p.autor + p.categoria + p.site).includes(normal(String(s.q))))); const ab = pago(u);
-  return <><div className="cab"><div><h1>{t("Aplicativos em alta", "Apps on the rise")}</h1><p>{t("Posição na categoria, nota e quantas avaliações ganhou em 7 dias.", "Category rank, rating and reviews gained in 7 days.")}</p></div></div>{l.some((p) => (p as any).demo) && <p className="p t2" style={{ marginBottom: 16 }}>{t("Lista de exemplo: os nomes e números são inventados até você cadastrar os reais.", "Sample list: names and numbers are made up until real ones are added.")}</p>}<Produtos linha="app" itens={(ab ? v : v.slice(0, 3)) as any} cats={[...new Set(l.map((p) => p.categoria as string))].sort()} />{!ab && <div style={{ marginTop: 22 }}><Trava lang={lang} texto={t("A amostra mostra os 3 primeiros.", "The sample shows the first 3.")} /></div>}</>;
-}

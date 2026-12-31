@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { AppWindowIcon, BellIcon, BinocularsIcon, CalendarDotsIcon, ChatCircleTextIcon, DeviceMobileIcon, FlowArrowIcon, KanbanIcon, BookmarksSimpleIcon, CardsIcon, CaretLeftIcon, CaretRightIcon, FlameIcon, GearSixIcon, ImagesIcon, ListIcon, LockSimpleIcon, MagnifyingGlassIcon, PaletteIcon, PlayIcon, PuzzlePieceIcon, ShieldCheckIcon, SignInIcon, SignOutIcon, SquaresFourIcon, TagIcon, TrendUpIcon, HouseIcon } from "@phosphor-icons/react/dist/ssr";
+import { BellIcon, BookmarksSimpleIcon, CardsIcon, CaretLeftIcon, CaretRightIcon, FlameIcon, GearSixIcon, ImagesIcon, KanbanIcon, ListIcon, LockSimpleIcon, MagnifyingGlassIcon, PaletteIcon, PlayIcon, PuzzlePieceIcon, ShieldCheckIcon, SignInIcon, SignOutIcon, SquaresFourIcon, TagIcon, TrendUpIcon, HouseIcon } from "@phosphor-icons/react/dist/ssr";
 import { sair, trocarIdioma } from "@/lib/acoes";
 import { rot, num } from "@/lib/rotulos";
 import { Capa } from "./Pecas"; import { Logo, Marca } from "./Logo";
@@ -16,8 +16,8 @@ const GRUPOS: { pt: string; en: string; itens: Item[] }[] = [
   { pt: "", en: "", itens: [{ h: "/hoje", pt: "Início", en: "Home", I: HouseIcon }, { h: "/tendencias", pt: "Em alta", en: "Trending", I: TrendUpIcon }, { h: "/feed", pt: "Assistir", en: "Watch", I: PlayIcon }] },
   { pt: "Explorar", en: "Explore", itens: [
     { h: "/ofertas?ticket=low", pt: "Low ticket", en: "Low ticket", I: TagIcon }, { h: "/ofertas", pt: "Ofertas", en: "Offers", I: SquaresFourIcon }, { h: "/ofertas?classe=white", pt: "White", en: "White", I: ShieldCheckIcon }, { h: "/ofertas?classe=black", pt: "Black", en: "Black", I: FlameIcon },
-    { h: "/criativos", pt: "Anúncios", en: "Ads", I: ImagesIcon }, { h: "/funis", pt: "Funis", en: "Funnels", I: FlowArrowIcon }, { h: "/apps", pt: "Aplicativos", en: "Apps", I: DeviceMobileIcon }, { h: "/saas", pt: "SaaS", en: "SaaS", I: AppWindowIcon }, { h: "/safras", pt: "Calendário", en: "Calendar", I: CalendarDotsIcon }] },
-  { pt: "Meu trabalho", en: "My work", itens: [{ h: "/peneira", pt: "Triagem", en: "Triage", I: CardsIcon }, { h: "/quadro", pt: "Bancada", en: "Workbench", I: KanbanIcon }, { h: "/assistente", pt: "Adora IA", en: "Adora AI", I: ChatCircleTextIcon }, { h: "/vigia", pt: "Monitor", en: "Monitor", I: BinocularsIcon }, { h: "/buscas", pt: "Minhas buscas", en: "My searches", I: BookmarksSimpleIcon }, { h: "/capturas", pt: "Recortes", en: "Clips", I: PuzzlePieceIcon }] },
+    { h: "/criativos", pt: "Anúncios", en: "Ads", I: ImagesIcon }] },
+  { pt: "Meu trabalho", en: "My work", itens: [{ h: "/peneira", pt: "Triagem", en: "Triage", I: CardsIcon }, { h: "/quadro", pt: "Bancada", en: "Workbench", I: KanbanIcon }, { h: "/buscas", pt: "Minhas buscas", en: "My searches", I: BookmarksSimpleIcon }, { h: "/capturas", pt: "Recortes", en: "Clips", I: PuzzlePieceIcon }] },
 ];
 const TODOS: Item[] = GRUPOS.flatMap((g) => g.itens);
 const BARRA = ["/hoje", "/ofertas?ticket=low", "/feed", "/criativos", "/peneira"];

@@ -1,5 +1,4 @@
 "use client";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { dataCurta, num } from "@/lib/rotulos";
 import { useT } from "./Idioma";
@@ -41,20 +40,4 @@ export function Evolucao({ dados }: { dados: { dia: string; ads: number }[] }) {
     </section>
   );
 }
-export function Meses({ dados, ativo, ano }: { dados: { white: number; black: number }[]; ativo: number; ano: number }) {
-  const { t, lang } = useT(); const nav = useRouter(); const [r, w] = useLargura(800); const [h, setH] = useState<number | null>(null);
-  const H = 210, B = 28, T = 24; const max = Math.max(4, ...dados.map((d) => d.white + d.black)); const p = w / 12, lb = Math.min(46, p * 0.62);
-  const nome = (m: number) => new Date(Date.UTC(ano, m, 15)).toLocaleDateString(lang === "en" ? "en-US" : "pt-BR", { month: "short", timeZone: "UTC" }).replace(".", "");
-  return (
-    <div className="mapa" ref={r}><svg width={w} height={H} role="group" aria-label={t("Ofertas que entraram em cada mês", "Offers added each month")}>
-      <line x1="0" x2={w} y1={H - B} y2={H - B} stroke="var(--linha2)" />
-      {dados.map((d, m) => { const tot = d.white + d.black; const alt = (v: number) => (v / max) * (H - B - T); const cx = p * m + (p - lb) / 2; const hw = alt(d.white), hb = alt(d.black); return (
-        <a key={m} href={`/safras?ano=${ano}&mes=${m + 1}`} aria-label={`${nome(m)}: ${tot}`} onClick={(e) => { e.preventDefault(); nav.push(`/safras?ano=${ano}&mes=${m + 1}`, { scroll: false }); }} onPointerEnter={() => setH(m)} onPointerLeave={() => setH(null)}>
-          <rect x={p * m} y="0" width={p} height={H} fill={h === m ? "#ffffff07" : "transparent"} />
-          {hw > 0 && <rect x={cx} y={H - B - hw} width={lb} height={hw} rx={hb ? 0 : 2} fill="#ededed" />}{hb > 0 && <rect x={cx} y={H - B - hw - hb - (hw ? 2 : 0)} width={lb} height={hb} rx="2" fill="#7a7a7a" />}
-          {tot > 0 && <text x={p * m + p / 2} y={H - B - hw - hb - 9} fontSize="13" fontWeight="600" fill="var(--tinta)" textAnchor="middle">{tot}</text>}
-          <text x={p * m + p / 2} y={H - 8} fontSize="12.5" fontWeight={m === ativo ? 700 : 400} fill={m === ativo ? "var(--pedra)" : "var(--tinta3)"} textAnchor="middle">{nome(m)}</text></a>); })}
-    </svg>{h !== null && <div className="dica" style={{ left: Math.min(p * h + p / 2 + 10, w - 130), top: 0 }}>White: <b className="n">{dados[h].white}</b><br />Black: <b className="n">{dados[h].black}</b></div>}
-    <div className="lin pp t2" style={{ gap: 16, marginTop: 8 }}><span className="lin" style={{ gap: 6 }}><i style={{ width: 11, height: 11, borderRadius: 3, background: "#ededed" }} />White</span><span className="lin" style={{ gap: 6 }}><i style={{ width: 11, height: 11, borderRadius: 3, background: "#7a7a7a" }} />Black</span></div></div>
-  );
-}
+

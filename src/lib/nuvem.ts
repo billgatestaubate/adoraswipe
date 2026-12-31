@@ -20,7 +20,7 @@ export function prepararBanco(destino: string) {
 const TOKEN = "adora_visita", ESTADO = "adora_estado";
 const opcoes = { httpOnly: true, sameSite: "lax" as const, secure: process.env.VERCEL === "1", path: "/", maxAge: 180 * 86400 };
 const hash = (s: string) => createHash("sha256").update(s).digest("hex");
-type Estado = { n: string; b: number; ni: string[]; q: (number | [number, string])[]; v: [number, number, number][]; a: string[]; p: number[]; s: [number, string, string, number, number][]; f: [string, string][]; c: [number, string, string, string, string][] };
+type Estado = { n: string; b: number; ni: string[]; q: (number | [number, string])[]; p: number[]; s: [number, string, string, number, number][]; f: [string, string][]; c: [number, string, string, string, string][] };
 const g = globalThis as unknown as { __visitas?: Map<string, string> }; const vistos = (g.__visitas ??= new Map());
 
 const abrir = (v: string): Partial<Estado> => { try { return JSON.parse(inflateRawSync(Buffer.from(v, "base64url"), { maxOutputLength: 200_000 }).toString()); } catch { return {}; } };
@@ -43,8 +43,6 @@ export async function contaDaVisita(): Promise<number | null> {
     roda("DELETE FROM usuarios WHERE email=?", email);
     const u = roda("INSERT INTO usuarios(email,nome,plano,avisos_email,nichos,bemvindo) VALUES(?,?,'pro',0,?,?)", email, txt(e.n, 80) || "Visitante", JSON.stringify(lista(e.ni, 40).map((x) => txt(x, 60))), e.b ? 1 : 0).id;
     lista<Estado["q"][number]>(e.q, 400).forEach((x, i) => { const [o, c] = Array.isArray(x) ? x : [x, "salvas"]; roda("INSERT OR IGNORE INTO quadro(usuario_id,oferta_id,ordem,coluna) SELECT ?,id,?,? FROM ofertas WHERE id=?", u, i, ["estudando", "modelando", "rodando"].includes(c) ? c : "salvas", int(o)); });
-    for (const x of lista<Estado["v"][number]>(e.v, 200)) roda("INSERT OR IGNORE INTO vigia(usuario_id,oferta_id,limiar,base) SELECT ?,id,?,? FROM ofertas WHERE id=?", u, Math.min(200, Math.max(5, int(x[1]))), int(x[2]), int(x[0]));
-    for (const x of lista<string>(e.a, 100)) roda("INSERT OR IGNORE INTO vigia_anunciantes(usuario_id,anunciante) VALUES(?,?)", u, txt(x, 200));
     lista<number>(e.p, 400).forEach((o) => roda("INSERT OR IGNORE INTO puladas SELECT ?,id FROM ofertas WHERE id=?", u, int(o)));
     for (const x of lista<Estado["s"][number]>(e.s, 50)) { let params = "{}"; try { const p = JSON.parse(txt(x[2], 2000)); if (p && typeof p === "object") params = JSON.stringify(p); } catch { /* cookie alterado: busca sem filtro */ } roda("INSERT OR IGNORE INTO buscas(id,usuario_id,nome,params,alerta,vista_ate) VALUES(?,?,?,?,?,?)", int(x[0]) || null, u, txt(x[1], 80), params, x[3] ? 1 : 0, int(x[4])); }
     for (const x of lista<Estado["f"][number]>(e.f, 200)) roda("INSERT OR IGNORE INTO favoritos(usuario_id,tipo,ref) VALUES(?,?,?)", u, txt(x[0], 20), txt(x[1], 80));
@@ -62,7 +60,7 @@ export async function guardado(id: number): Promise<{ ok: true }> {
   for (const t of ["buscas", "capturas"]) for (const x of todos(`SELECT id FROM ${t} WHERE usuario_id=? AND id<1000000`, id)) roda(`UPDATE ${t} SET id=? WHERE id=?`, 1_000_000 + randomInt(2 ** 46), x.id);
   const u = um("SELECT email,nome,nichos,bemvindo FROM usuarios WHERE id=?", id); if (!u) return { ok: true };
   const col = (sql: string) => todos(sql, id).map((x) => Object.values(x)) as any[];
-  const e: Estado = { n: u.nome, b: u.bemvindo, ni: JSON.parse(u.nichos), q: col("SELECT oferta_id,coluna FROM quadro WHERE usuario_id=? ORDER BY ordem").map(([o, c]) => (c === "salvas" ? o : [o, c])), v: col("SELECT oferta_id,limiar,base FROM vigia WHERE usuario_id=?"), a: col("SELECT anunciante FROM vigia_anunciantes WHERE usuario_id=?").flat(), p: col("SELECT oferta_id FROM puladas WHERE usuario_id=?").flat(),
+  const e: Estado = { n: u.nome, b: u.bemvindo, ni: JSON.parse(u.nichos), q: col("SELECT oferta_id,coluna FROM quadro WHERE usuario_id=? ORDER BY ordem").map(([o, c]) => (c === "salvas" ? o : [o, c])), p: col("SELECT oferta_id FROM puladas WHERE usuario_id=?").flat(),
     s: col("SELECT id,nome,params,alerta,vista_ate FROM buscas WHERE usuario_id=? ORDER BY id"), f: col("SELECT tipo,ref FROM favoritos WHERE usuario_id=? ORDER BY criado"), c: col("SELECT id,titulo,url,texto,criado FROM capturas WHERE usuario_id=? ORDER BY criado DESC") };
   // Um cookie aceita cerca de 4 KB. Se passar, corta primeiro os textos longos e depois os itens mais antigos.
   let v = fechar(e);

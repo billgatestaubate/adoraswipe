@@ -1,1 +1,0 @@
-import { exigirAdmin } from "@/lib/auth"; import { todos } from "@/lib/db"; import { EditorProdutos } from "@/components/Admin"; export default async function P() { await exigirAdmin(); return <EditorProdutos itens={todos("SELECT * FROM produtos ORDER BY linha, nome").map((p) => ({ ...p, dados: JSON.parse(p.dados) })) as any} />; }

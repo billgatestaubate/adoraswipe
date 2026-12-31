@@ -144,14 +144,3 @@ export async function mudarMembro(id: number, d: { plano?: string; papel?: strin
   }
   revalidatePath("/admin/membros"); return { ok: true };
 }
-export async function gravarProduto(id: number | null, d: Campos): Promise<Res> {
-  if (!(await admin())) return negado();
-  const linha = d.linha === "saas" ? "saas" : "app"; const n = (k: string) => Number(String(d[k] ?? "").replace(",", ".")) || 0;
-  if (!S(d.nome)) return falha("Dê um nome ao produto.", "Name the product.");
-  const dados = linha === "app" ? { posicao: n("posicao"), anterior: n("anterior") || n("posicao"), nota: n("nota"), avaliacoes: n("avaliacoes"), ganho7: n("ganho7"), preco: S(d.preco, 30) || "Grátis" }
-    : { receita30: n("receita30"), mrr: n("mrr"), crescimento: n("crescimento") / 100, via: S(d.via, 40), micro: d.micro === "1", verificada: d.verificada === "1", moeda: d.moeda === "R$" ? "R$" : "US$" };
-  const v = [linha, S(d.nome, 120), S(d.autor, 120), S(d.site, 200), S(d.categoria, 60), d.pais === "GL" ? "GL" : "BR", JSON.stringify(dados), linha === "app" ? n("avaliacoes") : n("receita30"), d.anuncia === "1" ? 1 : 0] as const;
-  if (id) roda("UPDATE produtos SET linha=?,nome=?,autor=?,site=?,categoria=?,pais=?,dados=?,ordem=?,anuncia=?,demo=0 WHERE id=?", ...v, id); else roda("INSERT INTO produtos(linha,nome,autor,site,categoria,pais,dados,ordem,anuncia) VALUES(?,?,?,?,?,?,?,?,?)", ...v);
-  revalidatePath("/", "layout"); return { ok: true };
-}
-export async function excluirProduto(id: number): Promise<Res> { if (!(await admin())) return negado(); roda("DELETE FROM produtos WHERE id=?", Number(id)); revalidatePath("/", "layout"); return { ok: true }; }

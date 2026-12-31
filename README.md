@@ -1,6 +1,6 @@
 # Adora
 
-Biblioteca de ofertas com busca, Em alta, Ofertas, Anúncios, Funis, Aplicativos, SaaS, Calendário, Triagem, Bancada, Adora IA, Monitor, Minhas buscas e Recortes. Em português e inglês.
+Biblioteca de ofertas com busca, Em alta, Ofertas, Anúncios, Triagem, Bancada, Minhas buscas e Recortes. Em português e inglês.
 
 ## Rodar no seu computador
 
@@ -45,7 +45,6 @@ Copie `.env.example` para `.env.local`, preencha e reinicie. Sem as chaves, o re
 | Serviço | Chaves | Sem elas |
 |---|---|---|
 | Pagamento | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` | com `DEMO_PAGAMENTO=1`, o plano ativa sem cobrar |
-| Adora IA | `ANTHROPIC_API_KEY` | a tela abre e avisa que está desligada |
 | E-mail | `RESEND_API_KEY`, `EMAIL_REMETENTE` | as mensagens ficam em Administração > E-mails |
 | Meta | `META_TOKEN` | a busca na Meta fica desligada |
 
