@@ -29,4 +29,4 @@ export function economia(p: Exclude<Plano, "gratis">, c: Ciclo) {
 }
 export const nomePlano = (p: string, en = false) =>
   p === "pro" ? "Pro" : p === "essencial" ? (en ? "Essential" : "Essencial") : en ? "Free" : "Grátis";
-export const siteUrl = () => (process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "") || "http://localhost:3210").replace(/\/$/, "");
+export const siteUrl = () => (process.env.SITE_URL || (process.env.VERCEL === "1" ? "https://app.adoraswipe.com" : "") || "http://localhost:3210").replace(/\/$/, "");
